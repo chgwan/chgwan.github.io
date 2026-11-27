@@ -17,13 +17,14 @@ media_subpath: "/assets/img/commons"
 | ------------------ | --------------------------------- |
 | Anthropic endpoint | `https://146.56.207.178:58808`    |
 | OpenAI endpoint    | `https://146.56.207.178:58808/v1` |
+| Gemini endpoint    | `https://146.56.207.178:58808`    |
 | key                | `sk` 开头的字符串，由管理员发放   |
 
 ### 限额
 
 1. 每人每周暂定 $250，如有需要，说明情况后可联系管理员提高。
 2. GLM 相关 API 按半价计费，**推荐优先使用智谱的 API**：一方面支持国产，另一方面很多任务用不上很复杂的模型。
-3. 非必要不要使用 `gpt-6-astra` 和 `claude-fable-5`，这两个模型很贵，可能很快就会用完你的限额。
+3. 非必要不要使用 `astra` 系列（`gpt-6.2-astra`、`gpt-6-astra`）和 `claude-fable` 系列（`claude-fable-5-2`、`claude-fable-5-1`、`claude-fable-5`），这些旗舰模型很贵，可能很快就会用完你的限额。
 4. 用量查看：访问 <https://146.56.207.178:58809>，在 api-key-view 中粘贴个人 key 即可。
 
 ### 可用模型
@@ -34,35 +35,44 @@ media_subpath: "/assets/img/commons"
 curl -H "Authorization: Bearer your_api_key" https://146.56.207.178:58808/v1/models
 ```
 
-截至 2026-09-22，`/v1/models` 返回的 model id 共 50 个，分组如下。**请照抄 id，包括大小写**（GLM 系列大小写不统一，是服务端原样返回的）：
+截至 2026-11-27，各系列常用及最新模型分组如下。**请照抄 id，包括大小写**（GLM 系列大小写不统一，具体可用 id 与大小写请以 `/v1/models` 实时返回为准）：
 
-| 分组        | model id                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| claude      | `claude-opus-5`、`claude-opus-4-8`、`claude-opus-4-7`、`claude-opus-4-6`、`claude-opus-4-5-20251101`、`claude-opus-4-1-20250805`、`claude-opus-4-20250514`、`claude-opus`、`claude-sonnet-5`、`claude-sonnet-4-6`、`claude-sonnet-4-5-20250929`、`claude-sonnet-4-20250514`、`claude-3-7-sonnet-20250219`、`claude-haiku-4-5-20251001`、`claude-haiku`、`claude-3-5-haiku-20241022`、`claude-fable-5-1`、`claude-fable-5` |
-| glm         | `GLM-4.5`、`GLM-4.5-Air`、`GLM-4.6`、`glm-4.7`、`GLM-5`、`GLM-5-Turbo`、`GLM-5.1`、`glm-5.2`、`glm-5.3`、`glm-5.3[1m]`、`glm-5.3-flash`、`glm-5.3-flash[1m]`                                                                                                                                                                                                                                                              |
-| gemini      | `gemini-3-flash`、`gemini-3.1-pro-low`、`gemini-3.1-flash-lite`、`gemini-3.1-flash-image`、`gemini-3.5-flash-lite`、`gemini-3.6-flash-high`、`gemini-3.7-flash-high`、`gemini-3.8-flash-high`、`gemini-pro-agent`                                                                                                                                                                                                         |
-| gpt / codex | `gpt-6-astra`、`gpt-5.6-sol`、`gpt-5.6-luna`、`gpt-5.6-terra`、`gpt-5.5`、`gpt-image-2.5`、`gpt-image-2.5-flare`、`gpt-image-2.5-sunburst`、`gpt-image-2`、`gpt-image-1.5`、`codex-auto-review`                                                                                                                                                                                                                           |
+| 分组        | model id                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| claude      | `claude-opus-5-5`、`claude-opus-5`、`claude-opus-4-8`、`claude-opus-4-7`、`claude-opus-4-6`、`claude-opus-4-5-20251101`、`claude-opus-4-1-20250805`、`claude-opus-4-20250514`、`claude-opus`、`claude-sonnet-5-5`、`claude-sonnet-5`、`claude-sonnet-4-6`、`claude-sonnet-4-5-20250929`、`claude-sonnet-4-20250514`、`claude-3-7-sonnet-20250219`、`claude-haiku-5-5`、`claude-haiku-4-5-20251001`、`claude-haiku`、`claude-3-5-haiku-20241022`、`claude-fable-5-2`、`claude-fable-5-1`、`claude-fable-5` |
+| glm         | `GLM-4.5`、`GLM-4.5-Air`、`GLM-4.6`、`glm-4.7`、`GLM-5`、`GLM-5-Turbo`、`GLM-5.1`、`glm-5.2`、`glm-5.3`、`glm-5.3[1m]`、`glm-5.3-flash`、`glm-5.3-flash[1m]`、`glm-5.4`、`glm-5.4[1m]`                                                                                                                                                                                                                                                                                 |
+| gemini      | `gemini-4-neon`、`gemini-4-carbon`、`gemini-4-hydrogen`、`gemini-4-argon`、`gemini-3.8-flash-high`、`gemini-3.7-flash-high`、`gemini-3.6-flash-high`、`gemini-3.5-flash-lite`、`gemini-3.1-pro-low`、`gemini-3.1-flash-lite`、`gemini-3.1-flash-image`、`gemini-3-flash`、`gemini-pro-agent`                                                                                                                                                                               |
+| gpt / codex | `gpt-6.2-astra`、`gpt-6.2-sol`、`gpt-6.1-sol`、`gpt-6.1-terra`、`gpt-6-astra`、`gpt-6-luna`、`gpt-5.6-sol`、`gpt-5.6-luna`、`gpt-5.6-terra`、`gpt-5.5`、`gpt-image-2.5`、`gpt-image-2.5-flare`、`gpt-image-2.5-sunburst`、`gpt-image-2`、`gpt-image-1.5`、`codex-auto-review`                                                                                                                                                                                          |
 
-中转站不区分接口，上面任意 model id 都可以填到下文各工具的模型设置里（如 `<codex_model>`、`<claude_model>`）。
+> **重要要求（Gemini 系列写代码限制）**：使用 **Gemini 系列模型写代码（coding）仅支持 Antigravity Desktop 或 Antigravity CLI（`antigravity-cli` / `agy`）**，**不要使用其他 coding harness**（如 Claude Code、Codex、Gemini CLI、OpenCode 等）调用 Gemini 系列模型写代码。
 
-**推荐优先使用 glm 和 gpt 系列**，例如 `glm-5.3`、`gpt-5.6-sol`；claude 系列非必要不建议使用。另外 `gpt-6-astra` 和 `claude-fable-5`（含 `claude-fable-5-1`）也请注意不要高频使用。
+除上述 Gemini 写代码限制外，中转站对 `glm`、`gpt`、`claude` 不区分接口，对应 model id 都可以填到下文各工具的模型设置里（如 `<claude_model>`、`<codex_model>`）。
+
+**推荐优先使用 glm、gpt 和 gemini 系列**：
+
+- **智谱 GLM（半价，首选）**：`glm-5.4`（或 `glm-5.4[1m]`、`glm-5.3`）。
+- **OpenAI GPT**：`gpt-6.2-sol`（日常写代码主力）、`gpt-6.1-terra`、`gpt-6-luna`（轻量任务）。
+- **Google Gemini（仅限 Antigravity Desktop / Antigravity CLI）**：`gemini-4-neon`（写代码主力）、`gemini-4-hydrogen`（快速轻量任务）、`gemini-4-carbon`（复杂架构与深度推理）。
+- **Anthropic Claude**：最新为 `claude-opus-5-5`、`claude-sonnet-5-5`、`claude-haiku-5-5`，非必要不建议使用。
+- **高价模型提示**：`gpt-6.2-astra` / `gpt-6-astra` 和 `claude-fable` 系列（`claude-fable-5-2`、`claude-fable-5-1`、`claude-fable-5`）消耗极高，请不要高频使用。
 
 ### 支持的工具
 
 - 本站支持所有 Z.AI 支持的工具，请参考 [Z.AI supported tools](https://docs.z.ai/devpack/tool/others#step-1-supported-tools)。
 - 同样支持所有 CLIProxyAPI 支持的工具，请参考 [CLIProxyAPI supported tools](https://help.router-for.me/agent-client/claude-code.html)。
+- **Gemini 系列写代码仅限使用 Antigravity Desktop 或 Antigravity CLI**，不要接入其他 coding harness。
 
 ## 工具推荐
 
 按使用场景分为 CLI、VS Code 插件、通用配置管理、桌面端和手机端五类，地址和 key 见上面的「基本信息」。
 
-| 分类         | 推荐工具                      | 适用场景                                                         |
-| ------------ | ----------------------------- | ---------------------------------------------------------------- |
-| CLI          | Claude Code、Codex            | 在终端 / 服务器上写代码、跑任务，**vibe coding 首选**            |
-| VS Code 插件 | Claude Code、Codex            | 在编辑器里写代码，可配合 Remote-SSH 使用                         |
-| 通用配置管理 | CC Switch                     | 图形界面统一管理 Claude Code、Codex 等工具的中转站配置，一键切换 |
-| 桌面端       | Cherry Studio                 | 日常聊天、查资料                                                 |
-| 手机端       | Cherry Studio、Chatbox、Agora | 随手提问、查看回答                                               |
+| 分类         | 推荐工具                            | 适用场景                                                                               |
+| ------------ | ----------------------------------- | -------------------------------------------------------------------------------------- |
+| CLI          | Claude Code、Codex、Antigravity CLI | 在终端 / 服务器上写代码、跑任务，**vibe coding 首选**（Gemini 写代码仅限后者）         |
+| VS Code 插件 | Claude Code、Codex                  | 在编辑器里写代码，可配合 Remote-SSH 使用（不用于 Gemini 系列）                         |
+| 通用配置管理 | CC Switch                           | 图形界面统一管理 Claude Code、Codex 等工具的中转站配置，一键切换                       |
+| 桌面端       | Antigravity Desktop、Cherry Studio  | Antigravity Desktop 用于 Gemini 系列写代码；Cherry Studio 用于日常聊天、查资料         |
+| 手机端       | Cherry Studio、Chatbox、Agora       | 随手提问、查看回答                                                                     |
 
 ### CLI
 
@@ -101,6 +111,7 @@ curl -H "Authorization: Bearer your_api_key" https://146.56.207.178:58808/v1/mod
 ```
 
 - `ANTHROPIC_BASE_URL` **不要添加 `/v1`**，客户端会自动补全 API 路径。
+- `<claude_model>` 推荐填 `glm-5.4`（或 `glm-5.3`、`claude-sonnet-5-5`、`claude-opus-5-5` 等）；**不要在这里填 Gemini 系列模型**（Gemini 写代码请使用 Antigravity Desktop 或下文的 Antigravity CLI）。
 - 请一定要设置 `"CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"`，防止意外封号。
 - 保存后退出已有会话，在新终端中运行 `claude`。
 
@@ -117,7 +128,7 @@ curl -H "Authorization: Bearer your_api_key" https://146.56.207.178:58808/v1/mod
 
 ```toml
 model_provider = "WAN"
-model = "<codex_model>" # any support model
+model = "<codex_model>" # 推荐 gpt-6.2-sol / glm-5.4，不要填 gemini 系列
 model_reasoning_effort = "xhigh"
 
 [model_providers.WAN]
@@ -129,17 +140,78 @@ requires_openai_auth = true
 supports_websockets = true
 ```
 
-保存后重新启动 `codex`。注意这里的 `base_url` **需要带 `/v1`**；推理强度应按所选模型的支持情况调整。
+保存后重新启动 `codex`。注意这里的 `base_url` **需要带 `/v1`**；推理强度应按所选模型的支持情况调整；**不要在 Codex 中使用 Gemini 系列模型**。
+
+#### Antigravity CLI
+
+> **硬性要求**：使用 Gemini 系列模型写代码时，**仅支持使用 Antigravity Desktop 或 Antigravity CLI（`agy`）**，禁止使用 Gemini CLI、Claude Code、Codex、OpenCode 等其他 harness 调用 Gemini 系列模型写代码。
+
+##### 安装
+
+- **macOS / Linux**：
+
+  ```bash
+  curl -fsSL https://antigravity.google/cli/install.sh | bash
+  ```
+
+- **Windows（PowerShell）**：
+
+  ```powershell
+  irm https://antigravity.google/cli/install.ps1 | iex
+  ```
+
+- 安装完成后运行 `agy --version` 验证。官方文档：<https://antigravity.google/docs/getting-started>
+
+##### 配置
+
+通过中转站使用 Gemini 系列模型时，需要同时配置 `settings.json` 与环境变量：
+
+1. 修改 `~/.gemini/antigravity-cli/settings.json`（没有该文件时请先创建 `~/.gemini/antigravity-cli/` 目录和文件），将 `modelProvider` 设为 `"gemini"`，并按需通过 `customModelsConfig` 注册最新 Gemini 4 模型：
+
+   ```json
+   {
+     "modelProvider": "gemini",
+     "customModelsConfig": {
+       "customModels": [
+         {
+           "modelName": "gemini-api://146.56.207.178:58808/models/gemini-4-neon",
+           "label": "Gemini 4 Neon"
+         },
+         {
+           "modelName": "gemini-api://146.56.207.178:58808/models/gemini-4-carbon",
+           "label": "Gemini 4 Carbon"
+         },
+         {
+           "modelName": "gemini-api://146.56.207.178:58808/models/gemini-4-hydrogen",
+           "label": "Gemini 4 Hydrogen"
+         }
+       ]
+     }
+   }
+   ```
+
+2. 在 `~/.bashrc` 或 `~/.zshrc` 中添加环境变量并执行 `source` 使其生效：
+
+   ```bash
+   export GEMINI_API_KEY="your_api_key"
+   export GOOGLE_GEMINI_BASE_URL="https://146.56.207.178:58808"
+   ```
+
+3. 在项目目录中运行 `agy` 启动，使用 `/model` 切换模型（推荐日常用 `gemini-4-neon` 或 `gemini-4-hydrogen`，复杂任务用 `gemini-4-carbon`），使用 `/effort` 调整思考强度（`low` / `medium` / `high` / `xhigh`）。
+
+- 仅设置 `GEMINI_API_KEY` 而未配置 `"modelProvider": "gemini"` 不会生效。
+- `GOOGLE_GEMINI_BASE_URL` **不要添加 `/v1` 或 `/v1beta`**。
+- 也可在启动时直接指定模型，例如 `agy --model gemini-4-neon`。
 
 ### VS Code 插件
 
-在 VS Code 扩展市场搜索安装 **Claude Code** 或 **Codex** 插件。插件与 CLI 共用同一份配置（`~/.claude/settings.json` / `~/.codex/config.toml`），按上面 CLI 部分配置好即可，无需重复设置。通过 Remote-SSH 连到所内服务器时，插件读取的是服务器上的配置。
+在 VS Code 扩展市场搜索安装 **Claude Code** 或 **Codex** 插件。插件与各自 CLI 共用同一份配置（`~/.claude/settings.json` / `~/.codex/config.toml`），按上面 CLI 部分配置好即可，无需重复设置。通过 Remote-SSH 连到所内服务器时，插件读取的是服务器上的配置。使用 Gemini 系列写代码时请直接使用 **Antigravity Desktop** 或 **Antigravity CLI**，不要在 Claude Code / Codex 或其他第三方插件中调用 Gemini 模型。
 
 ### 通用配置管理：CC Switch
 
-不想手动改 `settings.json` / `config.toml` 的话，可以用 CC Switch。它是开源的桌面应用，在图形界面里统一管理 Claude Code、Claude Desktop、Codex、Gemini CLI、OpenCode 等工具的 provider，一键切换，并且只改 endpoint、key 和 model，不动 MCP、hooks 等其他设置。
+不想手动改 `settings.json` / `config.toml` 的话，可以用 CC Switch。它是开源的桌面应用，在图形界面里统一管理 Claude Code、Claude Desktop、Codex 等工具的 provider，一键切换，并且只改 endpoint、key 和 model，不动 MCP、hooks 等其他设置。
 
-CC Switch 只修改**本机**的配置文件。在服务器上使用 CLI 时，仍需按上面 CLI 部分手动配置。
+CC Switch 只修改**本机**的配置文件。在服务器上使用 CLI 时，仍需按上面 CLI 部分手动配置。另外请注意，**不要通过 CC Switch 将 Gemini 系列模型配置到 Claude Code、Codex、Gemini CLI 或 OpenCode 中写代码**（Gemini 写代码仅支持 Antigravity Desktop / Antigravity CLI）。
 
 #### 安装
 
@@ -151,7 +223,7 @@ CC Switch 只修改**本机**的配置文件。在服务器上使用 CLI 时，�
 #### 添加中转站
 
 1. 在左侧栏选择要配置的工具（如 Claude Code 或 Codex），点右上角 **+** 添加 provider，选择自定义配置。
-2. 填写连接信息，API Key 填自己的 key，model 填「可用模型」中的 model id：
+2. 填写连接信息，API Key 填自己的 key，model 填「可用模型」中对应的 model id（推荐 `glm-5.4`、`gpt-6.2-sol` 等，**不要填 Gemini 系列**）：
    - Claude Code：endpoint 填 `https://146.56.207.178:58808`，**不要加 `/v1`**。
    - Codex：endpoint 填 `https://146.56.207.178:58808/v1`。
 3. 编辑器会预览切换后的配置文件。对照上面 CLI 部分检查一遍，Claude Code 请确认 `env` 中有 `"CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"`。
@@ -160,6 +232,15 @@ CC Switch 只修改**本机**的配置文件。在服务器上使用 CLI 时，�
 provider 卡片上的连通性检测只检查地址能否访问，不检查 key 和 model id 是否正确。
 
 ### 桌面端
+
+#### Antigravity Desktop
+
+使用 Gemini 系列模型写代码的桌面端方案（支持 macOS、Windows 和 Linux），与 **Antigravity CLI** 同为 Gemini 系列写代码唯二支持的客户端。
+
+- **下载安装**：<https://antigravity.google/download>
+- **官方文档**：<https://antigravity.google/docs/getting-started>
+- **中转站接入**：支持 Gemini API Key 与自定义模型网关接入，Gemini endpoint 填 `https://146.56.207.178:58808`（不要加 `/v1` 或 `/v1beta`），API Key 填个人 key；如通过命令行 / 环境变量启动，可直接复用上面 Antigravity CLI 部分的 `GEMINI_API_KEY` 与 `GOOGLE_GEMINI_BASE_URL` 配置（认证文档参考 <https://antigravity.google/docs/install>）。
+- **模型选择**：支持 `Gemini 4 Neon`、`Gemini 4 Carbon`、`Gemini 4 Hydrogen` 及 `Orchestrator`（自动规划 + 执行协作模式），详见 <https://antigravity.google/docs/models>。
 
 #### Cherry Studio
 
@@ -180,7 +261,7 @@ provider 卡片上的连通性检测只检查地址能否访问，不检查 key 
 
 ##### 设置默认模型
 
-在「默认模型 / Default Model」里选常用模型。**请不要选择 `Fable 5` 和 `astra` 作为默认模型**，这两个模型特别贵，消耗非常大；其他模型可以任意选择。
+在「默认模型 / Default Model」里选常用模型（如 `glm-5.4`、`gpt-6.2-sol`、`gemini-4-neon`）。**请不要选择 `Fable` 系列（`claude-fable-5-2`、`claude-fable-5` 等）和 `astra` 系列（`gpt-6.2-astra`、`gpt-6-astra` 等）作为默认模型**，这两类模型特别贵，消耗非常大；其他模型可以任意选择。
 
 #### Codex / Claude 原生 App
 
@@ -216,5 +297,5 @@ Agora 是开源的 Android 客户端（仅 Android），自带密钥接入多家
    - 选 **Anthropic** 协议时，Base URL 填 `https://146.56.207.178:58808`。
    - 选 **OpenAI 兼容** 协议时，Base URL 填 `https://146.56.207.178:58808/v1`。
    - API Key 填自己的 key。
-3. 在「Models」里同步并启用需要的模型，**不要启用 `Fable 5` 和 `astra`**。
+3. 在「Models」里同步并启用需要的模型，**不要启用 `Fable` 系列和 `astra` 系列**。
 4. 在聊天界面底栏选择模型，即可开始对话。
