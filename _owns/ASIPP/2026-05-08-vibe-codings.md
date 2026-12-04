@@ -35,13 +35,13 @@ media_subpath: "/assets/img/commons"
 curl -H "Authorization: Bearer your_api_key" https://146.56.207.178:58808/v1/models
 ```
 
-截至 2026-11-27，各系列常用及最新模型分组如下。**请照抄 id，包括大小写**（GLM 系列大小写不统一，具体可用 id 与大小写请以 `/v1/models` 实时返回为准）：
+截至 2026-12-04，各系列常用及最新模型分组如下。**请照抄 id，包括大小写**（GLM 系列大小写不统一，具体可用 id 与大小写请以 `/v1/models` 实时返回为准）：
 
 | 分组        | model id                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | claude      | `claude-opus-5-5`、`claude-opus-5`、`claude-opus-4-8`、`claude-opus-4-7`、`claude-opus-4-6`、`claude-opus-4-5-20251101`、`claude-opus-4-1-20250805`、`claude-opus-4-20250514`、`claude-opus`、`claude-sonnet-5-5`、`claude-sonnet-5`、`claude-sonnet-4-6`、`claude-sonnet-4-5-20250929`、`claude-sonnet-4-20250514`、`claude-3-7-sonnet-20250219`、`claude-haiku-5-5`、`claude-haiku-4-5-20251001`、`claude-haiku`、`claude-3-5-haiku-20241022`、`claude-fable-5-2`、`claude-fable-5-1`、`claude-fable-5` |
 | glm         | `GLM-4.5`、`GLM-4.5-Air`、`GLM-4.6`、`glm-4.7`、`GLM-5`、`GLM-5-Turbo`、`GLM-5.1`、`glm-5.2`、`glm-5.3`、`glm-5.3[1m]`、`glm-5.3-flash`、`glm-5.3-flash[1m]`、`glm-5.4`、`glm-5.4[1m]`                                                                                                                                                                                                                                                                                 |
-| gemini      | `gemini-4-neon`、`gemini-4-carbon`、`gemini-4-hydrogen`、`gemini-4-argon`、`gemini-3.8-flash-high`、`gemini-3.7-flash-high`、`gemini-3.6-flash-high`、`gemini-3.5-flash-lite`、`gemini-3.1-pro-low`、`gemini-3.1-flash-lite`、`gemini-3.1-flash-image`、`gemini-3-flash`、`gemini-pro-agent`                                                                                                                                                                               |
+| gemini      | `gemini-4-neon`（及 `-xhigh`/`-high`/`-medium`/`-low`）、`gemini-4-hydrogen`（及 `-xhigh`/`-high`/`-medium`/`-low`）、`gemini-4-carbon`（及 `-high`/`-medium`/`-low`）、`gemini-pro-orchestrator-neon`、`gemini-pro-orchestrator-argon`、`gemini-3.8-flash-tiered`、`gemini-3-flash`、`gemini-3.5-flash-lite`、`gemini-3.1-flash-lite`、`gemini-3.1-flash-image` |
 | gpt / codex | `gpt-6.2-astra`、`gpt-6.2-sol`、`gpt-6.1-sol`、`gpt-6.1-terra`、`gpt-6-astra`、`gpt-6-luna`、`gpt-5.6-sol`、`gpt-5.6-luna`、`gpt-5.6-terra`、`gpt-5.5`、`gpt-image-2.5`、`gpt-image-2.5-flare`、`gpt-image-2.5-sunburst`、`gpt-image-2`、`gpt-image-1.5`、`codex-auto-review`                                                                                                                                                                                          |
 
 > **重要要求（Gemini 系列写代码限制）**：使用 **Gemini 系列模型写代码（coding）仅支持 Antigravity Desktop 或 Antigravity CLI（`antigravity-cli` / `agy`）**，**不要使用其他 coding harness**（如 Claude Code、Codex、Gemini CLI、OpenCode 等）调用 Gemini 系列模型写代码。
@@ -76,7 +76,7 @@ curl -H "Authorization: Bearer your_api_key" https://146.56.207.178:58808/v1/mod
 
 ### CLI
 
-#### Claude Code
+#### Claude CLI
 
 ##### 安装
 
@@ -87,10 +87,6 @@ curl -H "Authorization: Bearer your_api_key" https://146.56.207.178:58808/v1/mod
   ```
 
   参考链接：<https://code.claude.com/docs/en/overview>
-
-- **NSM 本地版本**：适合快速上手，但后期不会更新。
-  - 文件位置：`/data/share/chenguang_wan/Backups/Softwares/ClaudeCode`
-  - 安装方法：复制到你的 home 目录，然后执行 `bash claude-*.sh`
 
 ##### 配置
 
@@ -115,7 +111,7 @@ curl -H "Authorization: Bearer your_api_key" https://146.56.207.178:58808/v1/mod
 - 请一定要设置 `"CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"`，防止意外封号。
 - 保存后退出已有会话，在新终端中运行 `claude`。
 
-#### Codex
+#### Codex CLI
 
 ##### 安装
 
@@ -164,44 +160,32 @@ supports_websockets = true
 
 ##### 配置
 
-通过中转站使用 Gemini 系列模型时，需要同时配置 `settings.json` 与环境变量：
+通过中转站使用 Antigravity CLI（`agy`）时，推荐使用**自定义模型网关模式（`AGY_LLM_GATEWAY_*`）**——无需登录 Google 账号，也无需在 `settings.json` 中手动配置 `modelProvider` 或 `customModelsConfig`。
 
-1. 修改 `~/.gemini/antigravity-cli/settings.json`（没有该文件时请先创建 `~/.gemini/antigravity-cli/` 目录和文件），将 `modelProvider` 设为 `"gemini"`，并按需通过 `customModelsConfig` 注册最新 Gemini 4 模型：
-
-   ```json
-   {
-     "modelProvider": "gemini",
-     "customModelsConfig": {
-       "customModels": [
-         {
-           "modelName": "gemini-api://146.56.207.178:58808/models/gemini-4-neon",
-           "label": "Gemini 4 Neon"
-         },
-         {
-           "modelName": "gemini-api://146.56.207.178:58808/models/gemini-4-carbon",
-           "label": "Gemini 4 Carbon"
-         },
-         {
-           "modelName": "gemini-api://146.56.207.178:58808/models/gemini-4-hydrogen",
-           "label": "Gemini 4 Hydrogen"
-         }
-       ]
-     }
-   }
-   ```
-
-2. 在 `~/.bashrc` 或 `~/.zshrc` 中添加环境变量并执行 `source` 使其生效：
+1. 在 `~/.bashrc` 或 `~/.zshrc` 中添加以下环境变量并执行 `source` 使其生效：
 
    ```bash
-   export GEMINI_API_KEY="your_api_key"
-   export GOOGLE_GEMINI_BASE_URL="https://146.56.207.178:58808"
+   export AGY_LLM_GATEWAY_URL="https://146.56.207.178:58808"
+   export AGY_LLM_GATEWAY_API_KEY="your_api_key"
+   export AGY_LLM_GATEWAY_MODELS="gemini-4-neon-xhigh,gemini-4-neon-high,gemini-4-neon-medium,gemini-4-neon-low,gemini-4-hydrogen-xhigh,gemini-4-hydrogen-high,gemini-4-hydrogen-medium,gemini-4-hydrogen-low,gemini-4-carbon-high,gemini-4-carbon-medium,gemini-4-carbon-low,gemini-pro-orchestrator-neon,gemini-pro-orchestrator-argon,gemini-3.8-flash-tiered,gemini-3-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite"
    ```
 
-3. 在项目目录中运行 `agy` 启动，使用 `/model` 切换模型（推荐日常用 `gemini-4-neon` 或 `gemini-4-hydrogen`，复杂任务用 `gemini-4-carbon`），使用 `/effort` 调整思考强度（`low` / `medium` / `high` / `xhigh`）。
+   Windows（PowerShell）对应写法（可写入 `$PROFILE`）：
 
-- 仅设置 `GEMINI_API_KEY` 而未配置 `"modelProvider": "gemini"` 不会生效。
-- `GOOGLE_GEMINI_BASE_URL` **不要添加 `/v1` 或 `/v1beta`**。
-- 也可在启动时直接指定模型，例如 `agy --model gemini-4-neon`。
+   ```powershell
+   $env:AGY_LLM_GATEWAY_URL = "https://146.56.207.178:58808"
+   $env:AGY_LLM_GATEWAY_API_KEY = "your_api_key"
+   $env:AGY_LLM_GATEWAY_MODELS = "gemini-4-neon-xhigh,gemini-4-neon-high,gemini-4-neon-medium,gemini-4-neon-low,gemini-4-hydrogen-xhigh,gemini-4-hydrogen-high,gemini-4-hydrogen-medium,gemini-4-hydrogen-low,gemini-4-carbon-high,gemini-4-carbon-medium,gemini-4-carbon-low,gemini-pro-orchestrator-neon,gemini-pro-orchestrator-argon,gemini-3.8-flash-tiered,gemini-3-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite"
+   ```
+
+2. 在项目目录中运行 `agy` 启动（默认使用列表第一项 `gemini-4-neon-xhigh`）：
+
+   - 会话内使用 `/model` 直接选择模型及思考强度（如 `Gemini 4 Neon (XHigh)`、`Gemini 4 Hydrogen (High)`、`Gemini 4 Carbon (High)`、`gemini-pro-orchestrator-neon` 等）。
+   - 启动时也可直接指定模型，例如 `agy --model gemini-4-neon-xhigh` 或 `agy --model gemini-pro-orchestrator-neon`。
+   - 运行 `agy models` 可查看当前网关模式下生效的模型列表。
+
+- **不要使用**未在中转站配置裸名别名的后缀模型（如 `gemini-3.8-flash-high`）或已下线模型（如 `gemini-4-argon`、`gemini-pro-orchestrator`）。
+- **不要使用 `GEMINI_API_KEY` + `"modelProvider": "gemini"` 模式**：该模式会发送中转站无法识别的默认模型 ID，且思考档位容易异常；如果之前配置过，请从 `~/.gemini/antigravity-cli/settings.json` 中移除 `modelProvider` 与 `customModelsConfig`。
 
 ### VS Code 插件
 
@@ -239,7 +223,7 @@ provider 卡片上的连通性检测只检查地址能否访问，不检查 key 
 
 - **下载安装**：<https://antigravity.google/download>
 - **官方文档**：<https://antigravity.google/docs/getting-started>
-- **中转站接入**：支持 Gemini API Key 与自定义模型网关接入，Gemini endpoint 填 `https://146.56.207.178:58808`（不要加 `/v1` 或 `/v1beta`），API Key 填个人 key；如通过命令行 / 环境变量启动，可直接复用上面 Antigravity CLI 部分的 `GEMINI_API_KEY` 与 `GOOGLE_GEMINI_BASE_URL` 配置（认证文档参考 <https://antigravity.google/docs/install>）。
+- **中转站接入**：支持自定义模型网关接入，Gemini endpoint 填 `https://146.56.207.178:58808`（不要加 `/v1` 或 `/v1beta`），API Key 填个人 key；如通过命令行 / 环境变量启动，可直接复用上面 Antigravity CLI 部分的 `AGY_LLM_GATEWAY_*` 配置（认证文档参考 <https://antigravity.google/docs/install>）。
 - **模型选择**：支持 `Gemini 4 Neon`、`Gemini 4 Carbon`、`Gemini 4 Hydrogen` 及 `Orchestrator`（自动规划 + 执行协作模式），详见 <https://antigravity.google/docs/models>。
 
 #### Cherry Studio
